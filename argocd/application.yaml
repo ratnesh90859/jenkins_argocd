@@ -1,0 +1,31 @@
+# ============================================================
+# argocd/application.yaml
+# Apply this once:  kubectl apply -f argocd/application.yaml
+# After that ArgoCD handles everything automatically.
+# ============================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: flask-app
+  namespace: argocd
+spec:
+  project: default
+
+  # Where ArgoCD pulls the desired state from (your GitOps repo)
+  source:
+    repoURL: https://github.com/ratnesh90859/jenkins_argocd.git
+    targetRevision: main
+    path: helm                      # ArgoCD watches this folder for changes
+
+  # Where ArgoCD deploys to
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      prune: true                   # Delete resources removed from git
+      selfHeal: true                # Re-apply if someone edits cluster manually
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true     # Only sync changed resources (faster)

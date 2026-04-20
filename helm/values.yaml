@@ -1,0 +1,40 @@
+# ============================================================
+# helm/values.yaml
+# Jenkins CI automatically updates the `tag` field on every build.
+# ArgoCD watches this file and redeploys when it changes.
+# ============================================================
+
+replicaCount: 2
+
+image:
+  # Jenkins will update the line below on every successful build
+  repository: us-central1-docker.pkg.dev/calm-method-484715-e9/cicd-demo/flask-app
+  tag: "latest"
+  pullPolicy: Always
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8080
+
+env:
+  APP_VERSION: "1.0.0"
+  ENV: "production"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+readinessProbe:
+  path: /health
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+livenessProbe:
+  path: /health
+  initialDelaySeconds: 15
+  periodSeconds: 20

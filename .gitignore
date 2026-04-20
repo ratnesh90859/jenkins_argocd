@@ -1,0 +1,21 @@
+# GCP Service Account Key — NEVER commit this
+jenkins-sa-key.json
+*-sa-key.json
+*.json.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.env
+
+# VS Code
+.vscode/settings.json
+
+# Docker
+.dockerignore
+
+# macOS
+.DS_Store
